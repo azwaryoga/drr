@@ -8,9 +8,38 @@
 	<link rel="icon" type="image/png" href="clipboard.ico">
 	<style>
 		:root {
-			font-family: Tahoma, Arial, sans-serif;
-			color: #222222;
-			background: #D6DFF7;
+			font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+			color: #1f2937;
+			background: #eef2f7;
+			color-scheme: light;
+			--page-bg: #eef2f7;
+			--surface: #ffffff;
+			--surface-soft: #f7f9fc;
+			--border: #d8dee8;
+			--text: #1f2937;
+			--muted: #64748b;
+			--primary: #2563eb;
+			--primary-hover: #1d4ed8;
+			--report-bg: #fbfdff;
+			--report-text: #172554;
+			--status-bg: #f1f5f9;
+			--shadow: 0 12px 30px rgba(51, 65, 85, 0.10);
+		}
+
+		:root[data-theme="dark"] {
+			color-scheme: dark;
+			--page-bg: #111827;
+			--surface: #1f2937;
+			--surface-soft: #253244;
+			--border: #3b4a60;
+			--text: #e5e7eb;
+			--muted: #aab4c3;
+			--primary: #60a5fa;
+			--primary-hover: #93c5fd;
+			--report-bg: #172033;
+			--report-text: #dbeafe;
+			--status-bg: #253244;
+			--shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 		}
 
 		* {
@@ -19,28 +48,38 @@
 
 		body {
 			margin: 0;
-			padding: 28px 14px;
-			background: #FDFDFD;
+			padding: 32px 16px;
+			background: var(--page-bg);
+			color: var(--text);
 		}
 
 		main {
 			width: min(1000px, 100%);
 			margin: 0 auto;
-			/* border: 5px solid;
-			border-color: #ffffff #404040 #404040 #ffffff; */
-			background: #ECE9D8;
-			box-shadow: 5px 5px 0 #8b8b8b;
+			overflow: hidden;
+			border: 1px solid var(--border);
+			border-radius: 12px;
+			background: var(--surface);
+			box-shadow: var(--shadow);
+		}
+
+		.program-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			min-height: 56px;
+			padding: 10px 14px 10px 18px;
+			background: var(--surface);
+			border-bottom: 1px solid var(--border);
 		}
 
 		.program-title {
 			margin: 0;
-			padding: 10px 12px;
-			background: linear-gradient(90deg, #1a69df, #3f8fe4);
-			color: #FFFFFF;
-			font-family: Tahoma, Arial, sans-serif;
-			font-size: 14px;
-			font-weight: bold;
-			letter-spacing: 0;
+			color: var(--text);
+			font-size: 16px;
+			font-weight: 700;
+			letter-spacing: -0.01em;
 		}
 
 		.program-body {
@@ -48,61 +87,66 @@
 		}
 
 		p {
-			font-size: 12px;
+			font-size: 13px;
 			line-height: 1.5;
 		}
 
 		section {
 			margin: 12px 0;
-			padding: 12px;
-			border: 1px solid #808080;
-			background: #ECE9D8;
+			padding: 14px;
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			background: var(--surface);
 		}
 
 		button {
-			padding: 5px 12px;
-			border: 2px solid;
-			border-color: #ffffff #404040 #404040 #ffffff;
-			border-radius: 0;
-			background: #d4d0c8;
-			color: #000;
-			font: 12px Tahoma, Arial, sans-serif;
+			padding: 8px 12px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			background: var(--surface-soft);
+			color: var(--text);
+			font: 600 13px "Segoe UI", Tahoma, Arial, sans-serif;
 			cursor: pointer;
 		}
 
 		button:hover:not(:disabled) {
-			background: #e4e1da;
+			border-color: var(--primary);
+			color: var(--primary);
 		}
 
 		button:active:not(:disabled) {
-			border-color: #404040 #ffffff #ffffff #404040;
-			padding: 6px 11px 4px 13px;
+			transform: translateY(1px);
 		}
 
 		button:disabled {
-			color: #808080;
+			color: var(--muted);
+			opacity: 0.65;
 			cursor: default;
+		}
+
+		#themeToggle {
+			min-width: 82px;
+			background: var(--surface-soft);
 		}
 
 		#fileName,
 		#rowStatus {
-			font-size: 11px;
+			font-size: 12px;
 		}
 
 		#dateFormatSelect {
 			margin-left: 6px;
-			padding: 5px;
-			border: 2px solid;
-			border-color: #404040 #ffffff #ffffff #404040;
-			border-radius: 0;
-			background: #fff;
-			color: #000;
-			font: 12px Tahoma, Arial, sans-serif;
+			padding: 8px 10px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
+			background: var(--surface);
+			color: var(--text);
+			font: 13px "Segoe UI", Tahoma, Arial, sans-serif;
 		}
 
 		h2 {
 			margin: 0 0 12px;
-			font-size: 13px;
+			font-size: 14px;
 			font-weight: bold;
 		}
 
@@ -115,15 +159,15 @@
 		.manual-input-group {
 			min-width: 0;
 			padding: 10px;
-			border: 1px solid;
-			border-color: #808080 #ffffff #ffffff #808080;
-			background: #F5F3EA;
+			border: 1px solid var(--border);
+			border-radius: 8px;
+			background: var(--surface-soft);
 		}
 
 		.manual-input-group h3 {
-			color: #214E7A;
+			color: var(--primary);
 			margin: 0 0 12px;
-			font-size: 12px;
+			font-size: 13px;
 			font-weight: bold;
 		}
 
@@ -136,25 +180,24 @@
 		}
 
 		.manual-field label {
-			font-size: 11px;
+			font-size: 12px;
 		}
 
 		.manual-field input {
 			width: 100%;
 			min-width: 0;
-			padding: 5px;
-			border: 2px solid;
-			border-color: #404040 #ffffff #ffffff #404040;
-			border-radius: 0;
+			padding: 8px 10px;
+			border: 1px solid var(--border);
+			border-radius: 6px;
 			outline: none;
-			background: #fff;
-			color: #000;
-			font: 12px Tahoma, Arial, sans-serif;
+			background: var(--surface);
+			color: var(--text);
+			font: 13px "Segoe UI", Tahoma, Arial, sans-serif;
 		}
 
 		.manual-field input:focus {
-			outline: 1px dotted #000;
-			outline-offset: -4px;
+			border-color: var(--primary);
+			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 		}
 
 		.forecast-grid {
@@ -167,28 +210,28 @@
 			display: block;
 			width: 100%;
 			margin-top: 10px;
-			padding: 10px;
-			border: 2px solid;
-			border-color: #404040 #ffffff #ffffff #404040;
-			border-radius: 0;
+			padding: 12px;
+			border: 1px solid var(--border);
+			border-radius: 8px;
 			outline: none;
-			background: #fff;
-			color: #000080;
-			font: 12px/1.5 "Lucida Console", "Courier New", monospace;
+			background: var(--report-bg);
+			color: var(--report-text);
+			font: 13px/1.55 "Consolas", "Courier New", monospace;
 			white-space: pre;
 			overflow: auto;
 		}
 
 		#reportOutput:focus {
-			outline: 1px dotted #000;
-			outline-offset: -5px;
+			border-color: var(--primary);
+			box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 		}
 
 		#rowStatus {
 			margin: 0;
 			padding: 8px 10px;
-			border-top: 1px solid #808080;
-			background: #d4d0c8;
+			border-top: 1px solid var(--border);
+			background: var(--status-bg);
+			color: var(--muted);
 		}
 
 		@media (max-width: 600px) {
@@ -213,7 +256,10 @@
 
 <body>
 	<main>
-		<h1 class="program-title">DRR Report Generator by AZWARYOGA</h1>
+		<div class="program-header">
+			<h1 class="program-title">DRR Report Generator by AZWARYOGA</h1>
+			<button id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Dark mode</button>
+		</div>
 		<div class="program-body">
 			<!-- <p>Upload an Excel file to create one hotel report from the mapped cells.</p> -->
 			<section aria-label="Upload spreadsheet">
@@ -333,6 +379,26 @@
 
 	<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 	<script>
+		const themeToggle = document.querySelector('#themeToggle');
+		const savedTheme = localStorage.getItem('drr-theme');
+		const preferredTheme = savedTheme || 'light';
+
+		function applyTheme(theme) {
+			document.documentElement.dataset.theme = theme;
+			const isDark = theme === 'dark';
+			themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+			themeToggle.setAttribute('aria-pressed', String(isDark));
+			themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+		}
+
+		applyTheme(preferredTheme);
+
+		themeToggle.addEventListener('click', () => {
+			const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			applyTheme(nextTheme);
+			localStorage.setItem('drr-theme', nextTheme);
+		});
+
 		const fileInput = document.querySelector('#fileInput');
 		const fileName = document.querySelector('#fileName');
 		const rowStatus = document.querySelector('#rowStatus');
